@@ -1,0 +1,18 @@
+name: Killjoy Integration Tests
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  killjoy-integration-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install dependencies
+        run: pip install pytest
+      - name: Run Killjoy-generated integration tests
+        run: python -m pytest tests/killjoy/generated/ -v
