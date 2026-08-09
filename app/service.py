@@ -14,3 +14,6 @@ class OrderService:
         if len(item_ids) >= BULK_DISCOUNT_THRESHOLD:
             subtotal *= 1 - BULK_DISCOUNT_RATE
         return round(subtotal, 2)
+
+    def item_count(self, order_id: int) -> int:
+        return len(self._repository.get_order_items(order_id))
